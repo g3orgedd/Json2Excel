@@ -1,0 +1,184 @@
+:root {
+    --md-sys-color-primary: #D0BCFF;
+    --md-sys-color-on-primary: #381E72;
+    --md-sys-color-primary-container: #4F378B;
+    --md-sys-color-on-primary-container: #EADDFF;
+    --md-sys-color-surface: #1C1B1F;
+    --md-sys-color-on-surface: #E6E1E5;
+    --md-sys-color-surface-variant: #49454F;
+    --md-sys-color-on-surface-variant: #CAC4D0;
+    --md-sys-color-outline: #938F99;
+    --transition: all 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+
+body {
+    margin: 0;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.card {
+    background: #2b2930;
+    width: 100%;
+    max-width: 500px;
+    margin: 20px;
+    padding: 32px;
+    border-radius: 28px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+h1 {
+    font-family: 'Google Sans', sans-serif;
+    font-size: 24px;
+    margin: 0 0 8px 0;
+    font-weight: 500;
+}
+
+.description {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 14px;
+    line-height: 20px;
+    margin-bottom: 24px;
+}
+
+.upload-zone {
+    border: 2px dashed var(--md-sys-color-outline);
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    background: transparent;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.upload-zone:hover, .upload-zone.dragover {
+    background: var(--md-sys-color-surface-variant);
+    border-color: var(--md-sys-color-primary);
+}
+
+.upload-zone input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.upload-icon {
+    font-size: 40px;
+    color: var(--md-sys-color-primary);
+    margin-bottom: 12px;
+}
+
+.chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    /* justify-content: center; */
+}
+
+.chip {
+    background: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chip b { color: var(--md-sys-color-primary); }
+
+.btn-fab {
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    border: none;
+    padding: 18px 24px;
+    border-radius: 16px;
+    font-family: 'Google Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    transition: var(--transition);
+}
+
+.btn-fab:hover:not(:disabled) {
+    filter: brightness(1.2);
+}
+
+.btn-fab:disabled {
+    background: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-outline);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.settings {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.settings span { font-size: 14px; }
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 32px;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: var(--md-sys-color-surface-variant);
+    transition: .4s;
+    border-radius: 32px;
+    border: 2px solid var(--md-sys-color-outline);
+}
+
+input:checked + .slider {
+    background-color: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 24px;
+    width: 24px;
+    left: 2px;
+    bottom: 2px;
+    background-color: var(--md-sys-color-outline);
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider:before {
+    transform: translateX(20px);
+    background-color: var(--md-sys-color-on-primary);
+}
+
+.status-msg {
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
+    text-align: center;
+    margin-top: 16px;
+}
